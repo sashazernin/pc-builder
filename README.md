@@ -47,7 +47,7 @@ VITE_ONLINER_PROXY_URL=local
 Workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) собирает `dist` и публикует на **GitHub Pages** при push в `main` (или вручную через *Actions → Deploy to GitHub Pages*).
 
 1. **Settings → Pages → Build and deployment:** источник **GitHub Actions**.
-2. **Settings → Secrets and variables → Actions:** секрет **`VITE_ONLINER_PROXY_URL`** — URL Cloudflare Worker (как в `.env.prod`).
+2. **Settings → Environments → github-pages → Environment variables** (или **Actions → Variables** репозитория): **`VITE_ONLINER_PROXY_URL`** = URL Cloudflare Worker (как в `.env.prod`, без `/` в конце). Секрет не обязателен — значение всё равно окажется в собранном JS.
 3. После успешного деплоя сайт: `https://<user>.github.io/<имя-репозитория>/`.
 
 `base` для Vite подставляется в CI как `/<имя-репозитория>/` (`VITE_BASE_PATH`).

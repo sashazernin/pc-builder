@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,10 +32,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Require VITE_ONLINER_PROXY_URL
+        env:
+          VITE_ONLINER_PROXY_URL: ${{ vars.VITE_ONLINER_PROXY_URL }}
+        run: |
+          if [ -z "$VITE_ONLINER_PROXY_URL" ]; then
+            echo "::error::Задайте variables VITE_ONLINER_PROXY_URL в окружении github-pages (или variables репозитория)."
+            exit 1
+          fi
+
       - name: Build
         run: npm run build
         env:
-          VITE_ONLINER_PROXY_URL: ${{ secrets.VITE_ONLINER_PROXY_URL }}
+          # URL Worker попадает в клиентский бандл — храним в variables окружения github-pages (или repo variables)
+          VITE_ONLINER_PROXY_URL: ${{ vars.VITE_ONLINER_PROXY_URL }}
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
 
       - name: SPA fallback for GitHub Pages
