@@ -4,5 +4,7 @@ import { onlinerProxyDevPlugin } from './vite-onliner-proxy-plugin.js'
 
 // https://vite.dev/config/
 export default defineConfig({
+  /** Локально `/`; на GitHub Pages — `VITE_BASE_PATH=/имя-репо/` в CI */
+  base: process.env.VITE_BASE_PATH?.trim() || '/',
   plugins: [react(), onlinerProxyDevPlugin()],
 })

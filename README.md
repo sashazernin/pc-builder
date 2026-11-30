@@ -44,9 +44,13 @@ VITE_ONLINER_PROXY_URL=local
 
 ### GitHub Pages / CI
 
-Перед сборкой нужен **`VITE_ONLINER_PROXY_URL`** (secret в Actions или файл `.env.prod` на раннере). На Pages отдельного сервера нет — прокси всегда Worker.
+Workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) собирает `dist` и публикует на **GitHub Pages** при push в `main` (или вручную через *Actions → Deploy to GitHub Pages*).
 
-Для project site задайте в `vite.config.ts` при необходимости `base: '/имя-репозитория/'`.
+1. **Settings → Pages → Build and deployment:** источник **GitHub Actions**.
+2. **Settings → Secrets and variables → Actions:** секрет **`VITE_ONLINER_PROXY_URL`** — URL Cloudflare Worker (как в `.env.prod`).
+3. После успешного деплоя сайт: `https://<user>.github.io/<имя-репозитория>/`.
+
+`base` для Vite подставляется в CI как `/<имя-репозитория>/` (`VITE_BASE_PATH`).
 
 ## Cloudflare Worker
 

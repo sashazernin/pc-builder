@@ -9,9 +9,10 @@ import './App.css'
 function App() {
   const { t } = useLocale()
   const isDev = import.meta.env.DEV
+  const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <div className="app">
         <header className="app-header">
           <h1 className="app-header__title">
