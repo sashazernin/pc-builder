@@ -1,0 +1,6 @@
+name = "pc-builder-onliner-proxy"
+main = "workers/onliner-proxy.js"
+compatibility_date = "2024-09-01"
+
+[observability]
+enabled = true

@@ -1,0 +1,188 @@
+.pc-build-scene {
+  --square-scale-max: min(1200px, 100%, calc(80vh * 1200 / 1240));
+  --scene-content-scale: 1.23;
+  --scene-shift-y: -5.5%;
+  position: relative;
+  z-index: -1;
+  margin: 0 auto;
+  padding: 0 6px 8px;
+  overflow: visible;
+}
+
+.pc-build-scene .square-scale-container__fit {
+  align-items: flex-start;
+  justify-content: center;
+  overflow: visible;
+}
+
+.pc-build-scene .square-scale-container__stage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--content-aspect);
+  transform: scale(var(--scene-content-scale)) translateY(var(--scene-shift-y));
+  transform-origin: top center;
+}
+
+.pc-part {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: auto;
+  height: auto;
+  line-height: 0;
+  isolation: isolate;
+}
+
+.pc-part:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.pc-part.pc-part--invalid .pc-part-art .pc-part-art__stroke {
+  stroke: #e57373;
+}
+
+.pc-part.pc-part--invalid .pc-part-art {
+  filter: drop-shadow(0 6px 16px rgba(229, 115, 115, 0.45));
+}
+
+.pc-part.pc-part--invalid:hover .pc-part-art .pc-part-art__stroke,
+.pc-part.pc-part--invalid.pc-part--highlighted .pc-part-art .pc-part-art__stroke {
+  stroke: #e57373;
+}
+
+.pc-part.pc-part--invalid:hover .pc-part-art,
+.pc-part.pc-part--invalid.pc-part--highlighted .pc-part-art {
+  filter: drop-shadow(0 6px 16px rgba(229, 115, 115, 0.45));
+}
+
+.pc-part.pc-part--warning .pc-part-art .pc-part-art__stroke {
+  stroke: #ffb74d;
+}
+
+.pc-part.pc-part--warning .pc-part-art {
+  filter: drop-shadow(0 6px 16px rgba(255, 183, 77, 0.45));
+}
+
+.pc-part.pc-part--warning:hover .pc-part-art .pc-part-art__stroke,
+.pc-part.pc-part--warning.pc-part--highlighted .pc-part-art .pc-part-art__stroke {
+  stroke: #ffb74d;
+}
+
+.pc-part.pc-part--warning:hover .pc-part-art,
+.pc-part.pc-part--warning.pc-part--highlighted .pc-part-art {
+  filter: drop-shadow(0 6px 16px rgba(255, 183, 77, 0.45));
+}
+
+.pc-part.pc-part--filled .pc-part-art .pc-part-art__stroke {
+  stroke: #66bb6a;
+}
+
+.pc-part.pc-part--filled .pc-part-art {
+  filter: drop-shadow(0 6px 16px rgba(102, 187, 106, 0.45));
+}
+
+/* Наведение и связка с формой — всегда акцентный (фиолетовый) цвет */
+.pc-part:hover .pc-part-art,
+.pc-part.pc-part--highlighted .pc-part-art {
+  filter: drop-shadow(0 8px 20px var(--focus-ring));
+}
+
+.pc-part:hover .pc-part-art .pc-part-art__stroke,
+.pc-part.pc-part--highlighted .pc-part-art .pc-part-art__stroke {
+  stroke: var(--accent);
+}
+
+.pc-part:not(.pc-part--case):hover,
+.pc-part:not(.pc-part--case).pc-part--highlighted {
+  z-index: 20 !important;
+}
+
+.pc-part-art {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.pc-part-art svg {
+  width: 100%;
+  height: auto;
+}
+
+.pc-part:not(.pc-part--case) {
+  z-index: 1;
+}
+
+.pc-part--case {
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+}
+
+.pc-part--case:hover {
+  z-index: 0;
+}
+
+.pc-part--motherboard {
+  left: 41%;
+  top: 33.5%;
+  width: 11.7%;
+  z-index: 2;
+}
+
+.pc-part--cpu {
+  left: 16%;
+  top: 21%;
+  width: 6%;
+  z-index: 3;
+}
+
+.pc-part--ram {
+  left: 16%;
+  top: 43%;
+  width: 8%;
+}
+
+.pc-part--psu {
+  left: 30.5%;
+  top: 16.5%;
+  width: 18%;
+  z-index: 3;
+}
+
+.pc-part--cooler {
+  right: 12%;
+  top: 32%;
+  width: 15%;
+}
+
+.pc-part--ssd {
+  right: 19%;
+  top: 61%;
+  width: 8%;
+}
+
+.pc-part--hdd {
+  right: 10%;
+  bottom: -5%;
+  width: 24%;
+}
+
+.pc-part--gpu {
+  left: 10%;
+  bottom: -5%;
+  width: 34%;
+}
+
+.pc-part--optical {
+  left: 57.5%;
+  top: 16%;
+  width: 26%;
+  z-index: 3;
+}

@@ -1,0 +1,1 @@
+export type GpuInfoRecord = Record<string, unknown>

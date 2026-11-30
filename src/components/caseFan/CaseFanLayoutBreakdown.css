@@ -1,0 +1,55 @@
+.case-fan-layout-breakdown {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  text-align: left;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.case-fan-layout-breakdown__summary {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--input-fg);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-fan-layout-breakdown__heading {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.case-fan-layout-breakdown__heading--sub {
+  margin-top: 10px;
+  opacity: 0.92;
+}
+
+.case-fan-layout-breakdown__list {
+  margin: 0;
+  padding: 0 0 0 16px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--input-fg);
+}
+
+.case-fan-layout-breakdown__item {
+  margin: 0 0 2px;
+}
+
+.case-fan-layout-breakdown__item:last-child {
+  margin-bottom: 0;
+}
+
+.case-fan-layout-breakdown--in-specs {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding: 8px 10px;
+}

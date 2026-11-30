@@ -1,0 +1,58 @@
+.gpu-info-api-block {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 92%, var(--accent) 8%);
+}
+
+.gpu-info-api-block__title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.gpu-info-api-block__chip {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--text-muted, var(--text));
+  opacity: 0.9;
+}
+
+.gpu-info-api-block__status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.gpu-info-api-block__status--error {
+  color: var(--error-fg, #c62828);
+}
+
+.gpu-info-api-block__spec-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gpu-info-api-block__spec-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 38%) 1fr;
+  gap: 8px 12px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.gpu-info-api-block__spec-name {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.gpu-info-api-block__spec-value {
+  margin: 0;
+  color: var(--text);
+  word-break: break-word;
+}

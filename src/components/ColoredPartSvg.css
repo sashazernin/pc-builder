@@ -1,0 +1,21 @@
+.pc-part-art .pc-part-art__fill {
+  fill: var(--pc-part-fill, var(--bg));
+  stroke: none;
+}
+
+.pc-part-art .pc-part-art__stroke {
+  fill: none;
+  stroke: var(--pc-part-stroke, #000000);
+  paint-order: stroke fill;
+  transition: stroke 0.2s ease;
+}
+
+[data-theme='dark'] .pc-part-art .pc-part-art__stroke {
+  stroke: var(--pc-part-stroke, #e2e8f0);
+}
+
+.pc-part-art svg {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}

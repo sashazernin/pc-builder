@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сборка ПК</title>
+    <script>
+      ;(function () {
+        var key = 'pc-builder-theme'
+        var stored = localStorage.getItem(key)
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+        document.documentElement.dataset.theme = theme
+
+        var localeKey = 'pc-builder-locale'
+        var localeStored = localStorage.getItem(localeKey)
+        var locale =
+          localeStored === 'ru' || localeStored === 'en'
+            ? localeStored
+            : (navigator.language || '').toLowerCase().startsWith('ru') ||
+                (navigator.languages && navigator.languages[0] || '').toLowerCase().startsWith('ru')
+              ? 'ru'
+              : 'en'
+        document.documentElement.lang = locale
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

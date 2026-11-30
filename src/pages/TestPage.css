@@ -1,0 +1,28 @@
+.test-page {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+  box-sizing: border-box;
+}
+
+.test-page__title {
+  margin: 0 0 8px;
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.test-page__hint {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.test-page .onliner-fetch-panel {
+  max-width: none;
+  padding: 0;
+  border-top: none;
+}
