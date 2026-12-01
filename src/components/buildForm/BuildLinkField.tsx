@@ -5,6 +5,10 @@ import {
   extractMotherboardFormFactor,
 } from '../../build/extractFormFactorFromSpecifications'
 import {
+  extractCaseSupportedPsuFormFactors,
+  extractPsuFormFactor,
+} from '../../build/extractPsuFormFactorFromSpecifications'
+import {
   extractCoolerSupportedSocketsFromSpecifications,
   extractSocketFromSpecifications,
 } from '../../build/extractSocketFromSpecifications'
@@ -62,6 +66,18 @@ import {
   useBuildFormFactorCompatibility,
   useFormFactorMismatchMessage,
 } from './BuildFormFactorCompatibilityContext'
+import {
+  useBuildPsuFormFactorCompatibility,
+  usePsuFormFactorMismatchMessage,
+} from './BuildPsuFormFactorCompatibilityContext'
+import {
+  useBuildIntegratedGraphicsCompatibility,
+  useIntegratedGraphicsRequiredMessage,
+} from './BuildIntegratedGraphicsCompatibilityContext'
+import {
+  extractCpuIntegratedGraphics,
+  extractMotherboardIntegratedGraphicsSupport,
+} from '../../build/extractIntegratedGraphicsFromSpecifications'
 import {
   useBuildSocketCompatibility,
   useSocketMismatchMessage,
@@ -253,6 +269,13 @@ export function BuildLinkField({
   const { reportCoolerSupportedSockets } = useBuildCoolerSocketCompatibility()
   const { reportCaseCompatibleFormFactors, reportMotherboardFormFactor } =
     useBuildFormFactorCompatibility()
+  const { reportCaseSupportedPsuFormFactors, reportPsuFormFactor } =
+    useBuildPsuFormFactorCompatibility()
+  const {
+    reportCpuIntegratedGraphics,
+    reportMotherboardIntegratedGraphicsSupport,
+    reportGpuInBuild,
+  } = useBuildIntegratedGraphicsCompatibility()
   const { reportCaseMaxGpuLengthMm, reportGpuLengthMm } = useBuildGpuLengthCompatibility()
   const { reportCaseMaxCpuCoolerHeightMm, reportCoolerHeightMm } =
     useBuildCoolerHeightCompatibility()
@@ -335,6 +358,25 @@ export function BuildLinkField({
         motherboardFormFactor,
         caseFormFactors,
       }),
+  )
+
+  const psuFormFactorMismatchMessage = usePsuFormFactorMismatchMessage(
+    categoryId,
+    productLoaded,
+    categoryMismatch,
+    (psuFormFactor, casePsuFormFactors) =>
+      formatMessage(t('casePsuFormFactorMismatch'), { psuFormFactor, casePsuFormFactors }),
+  )
+
+  const integratedGraphicsRequiredMessage = useIntegratedGraphicsRequiredMessage(
+    categoryId,
+    productLoaded,
+    categoryMismatch,
+    (issue) => {
+      if (issue === 'both') return t('integratedGraphicsRequiredBoth')
+      if (issue === 'motherboard') return t('integratedGraphicsRequiredMotherboard')
+      return t('integratedGraphicsRequiredCpu')
+    },
   )
 
   const gpuLengthMismatchMessage = useGpuLengthMismatchMessage(
@@ -510,6 +552,8 @@ export function BuildLinkField({
     socketMismatchMessage ??
     coolerSocketMismatchMessage ??
     formFactorMismatchMessage ??
+    psuFormFactorMismatchMessage ??
+    integratedGraphicsRequiredMessage ??
     gpuLengthMismatchMessage ??
     coolerHeightMismatchMessage ??
     cpuCoolerThermalErrorMessage ??
@@ -533,6 +577,8 @@ export function BuildLinkField({
       socketMismatchMessage ??
       coolerSocketMismatchMessage ??
       formFactorMismatchMessage ??
+      psuFormFactorMismatchMessage ??
+      integratedGraphicsRequiredMessage ??
       gpuLengthMismatchMessage ??
       coolerHeightMismatchMessage ??
       caseLiquidCoolingUnsupportedMessage ??
@@ -665,6 +711,51 @@ export function BuildLinkField({
   }, [categoryId, rowId, productLoaded, product, reportRowSocket])
 
   useEffect(() => {
+    const inBuild = productLoaded && !categoryMismatch
+    if (categoryId === 'cpu') {
+      if (!inBuild || !product) {
+        reportCpuIntegratedGraphics(rowId, undefined)
+      } else {
+        reportCpuIntegratedGraphics(rowId, extractCpuIntegratedGraphics(product.specifications))
+      }
+    } else if (categoryId === 'motherboard') {
+      if (!inBuild || !product) {
+        reportMotherboardIntegratedGraphicsSupport(rowId, undefined)
+      } else {
+        reportMotherboardIntegratedGraphicsSupport(
+          rowId,
+          extractMotherboardIntegratedGraphicsSupport(product.specifications),
+        )
+      }
+    } else if (categoryId === 'gpu') {
+      reportGpuInBuild(rowId, inBuild)
+    }
+  }, [
+    categoryId,
+    rowId,
+    productLoaded,
+    product,
+    categoryMismatch,
+    reportCpuIntegratedGraphics,
+    reportMotherboardIntegratedGraphicsSupport,
+    reportGpuInBuild,
+  ])
+
+  useEffect(() => {
+    return () => {
+      if (categoryId === 'cpu') reportCpuIntegratedGraphics(rowId, undefined)
+      if (categoryId === 'motherboard') reportMotherboardIntegratedGraphicsSupport(rowId, undefined)
+      if (categoryId === 'gpu') reportGpuInBuild(rowId, false)
+    }
+  }, [
+    categoryId,
+    rowId,
+    reportCpuIntegratedGraphics,
+    reportMotherboardIntegratedGraphicsSupport,
+    reportGpuInBuild,
+  ])
+
+  useEffect(() => {
     if (categoryId !== 'cooler') return
     const sockets =
       productLoaded && product
@@ -681,21 +772,50 @@ export function BuildLinkField({
           ? extractCaseCompatibleMotherboardFormFactors(product.specifications)
           : null
       reportCaseCompatibleFormFactors(rowId, factors)
+      const psuFactors =
+        productLoaded && product
+          ? extractCaseSupportedPsuFormFactors(product.specifications)
+          : null
+      reportCaseSupportedPsuFormFactors(rowId, psuFactors)
     } else if (categoryId === 'motherboard') {
       const formFactor =
         productLoaded && product
           ? extractMotherboardFormFactor(product.specifications)
           : null
       reportMotherboardFormFactor(rowId, formFactor)
+    } else if (categoryId === 'psu') {
+      const psuFf =
+        productLoaded && product ? extractPsuFormFactor(product.specifications) : null
+      reportPsuFormFactor(rowId, psuFf)
     }
-  }, [categoryId, rowId, productLoaded, product, reportCaseCompatibleFormFactors, reportMotherboardFormFactor])
+  }, [
+    categoryId,
+    rowId,
+    productLoaded,
+    product,
+    reportCaseCompatibleFormFactors,
+    reportMotherboardFormFactor,
+    reportCaseSupportedPsuFormFactors,
+    reportPsuFormFactor,
+  ])
 
   useEffect(() => {
     return () => {
-      if (categoryId === 'case') reportCaseCompatibleFormFactors(rowId, null)
+      if (categoryId === 'case') {
+        reportCaseCompatibleFormFactors(rowId, null)
+        reportCaseSupportedPsuFormFactors(rowId, null)
+      }
       if (categoryId === 'motherboard') reportMotherboardFormFactor(rowId, null)
+      if (categoryId === 'psu') reportPsuFormFactor(rowId, null)
     }
-  }, [categoryId, rowId, reportCaseCompatibleFormFactors, reportMotherboardFormFactor])
+  }, [
+    categoryId,
+    rowId,
+    reportCaseCompatibleFormFactors,
+    reportMotherboardFormFactor,
+    reportCaseSupportedPsuFormFactors,
+    reportPsuFormFactor,
+  ])
 
   useEffect(() => {
     if (categoryId === 'case') {

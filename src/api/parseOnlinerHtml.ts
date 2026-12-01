@@ -5,6 +5,7 @@ import { enrichCpuCalculatedTdpInSpecifications } from '../build/enrichCpuCalcul
 import { enrichMotherboardCalculatedPowerInSpecifications } from '../build/enrichMotherboardCalculatedPowerInSpecifications'
 import { enrichOpticalCalculatedPowerInSpecifications } from '../build/enrichOpticalCalculatedPowerInSpecifications'
 import { normalizeFormFactorInSpecifications } from '../build/extractFormFactorFromSpecifications'
+import { normalizePsuFormFactorInSpecifications } from '../build/extractPsuFormFactorFromSpecifications'
 import {
   getOnlinerPriceUnavailableLabel,
   parseOnlinerPriceAmount,
@@ -247,7 +248,9 @@ export function parseOnlinerHtml(html: string): OnlinerProductParse {
 
   const imageUrl = (productLd ? imageFromJsonLd(productLd) : null) ?? imageFromDom(doc)
 
-  const parsedSpecs = normalizeFormFactorInSpecifications(parseSpecifications(doc))
+  const parsedSpecs = normalizePsuFormFactorInSpecifications(
+    normalizeFormFactorInSpecifications(parseSpecifications(doc)),
+  )
   const enrichHints = { url: canonical, title }
   const specifications = enrichOpticalCalculatedPowerInSpecifications(
     enrichDiskCalculatedPowerInSpecifications(

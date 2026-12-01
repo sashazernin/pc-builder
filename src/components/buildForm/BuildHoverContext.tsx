@@ -29,6 +29,8 @@ type BuildHoverContextValue = {
   setCoolerMotherboardSocketMismatchActive: (active: boolean) => void
   setRamMismatchActive: (active: boolean) => void
   setFormFactorMismatchActive: (active: boolean) => void
+  setPsuFormFactorMismatchActive: (active: boolean) => void
+  setIntegratedGraphicsMissingActive: (active: boolean) => void
   setGpuLengthMismatchActive: (active: boolean) => void
   setCoolerHeightMismatchActive: (active: boolean) => void
   setCpuCoolerThermalErrorActive: (active: boolean) => void
@@ -75,6 +77,8 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
     useState(false)
   const [ramMismatchActive, setRamMismatchActiveState] = useState(false)
   const [formFactorMismatchActive, setFormFactorMismatchActiveState] = useState(false)
+  const [psuFormFactorMismatchActive, setPsuFormFactorMismatchActiveState] = useState(false)
+  const [integratedGraphicsMissingActive, setIntegratedGraphicsMissingActiveState] = useState(false)
   const [gpuLengthMismatchActive, setGpuLengthMismatchActiveState] = useState(false)
   const [coolerHeightMismatchActive, setCoolerHeightMismatchActiveState] = useState(false)
   const [cpuCoolerThermalErrorActive, setCpuCoolerThermalErrorActiveState] = useState(false)
@@ -159,6 +163,14 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
 
   const setFormFactorMismatchActive = useCallback((active: boolean) => {
     setFormFactorMismatchActiveState(active)
+  }, [])
+
+  const setPsuFormFactorMismatchActive = useCallback((active: boolean) => {
+    setPsuFormFactorMismatchActiveState(active)
+  }, [])
+
+  const setIntegratedGraphicsMissingActive = useCallback((active: boolean) => {
+    setIntegratedGraphicsMissingActiveState(active)
   }, [])
 
   const setGpuLengthMismatchActive = useCallback((active: boolean) => {
@@ -252,6 +264,16 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
     [formFactorMismatchActive],
   )
 
+  const categoryHasPsuFormFactorIssue = useCallback(
+    (id: CategoryId) => psuFormFactorMismatchActive && (id === 'case' || id === 'psu'),
+    [psuFormFactorMismatchActive],
+  )
+
+  const categoryHasIntegratedGraphicsIssue = useCallback(
+    (id: CategoryId) => integratedGraphicsMissingActive && (id === 'cpu' || id === 'motherboard'),
+    [integratedGraphicsMissingActive],
+  )
+
   const categoryHasGpuLengthIssue = useCallback(
     (id: CategoryId) => gpuLengthMismatchActive && (id === 'case' || id === 'gpu'),
     [gpuLengthMismatchActive],
@@ -314,6 +336,8 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
       categoryHasCoolerSocketIssue(id) ||
       categoryHasRamIssue(id) ||
       categoryHasFormFactorIssue(id) ||
+      categoryHasPsuFormFactorIssue(id) ||
+      categoryHasIntegratedGraphicsIssue(id) ||
       categoryHasGpuLengthIssue(id) ||
       categoryHasCoolerHeightIssue(id) ||
       categoryHasCpuCoolerThermalError(id) ||
@@ -329,6 +353,8 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
       categoryHasCoolerSocketIssue,
       categoryHasRamIssue,
       categoryHasFormFactorIssue,
+      categoryHasPsuFormFactorIssue,
+      categoryHasIntegratedGraphicsIssue,
       categoryHasGpuLengthIssue,
       categoryHasCoolerHeightIssue,
       categoryHasCpuCoolerThermalError,
@@ -373,6 +399,8 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
       setCoolerMotherboardSocketMismatchActive,
       setRamMismatchActive,
       setFormFactorMismatchActive,
+      setPsuFormFactorMismatchActive,
+      setIntegratedGraphicsMissingActive,
       setGpuLengthMismatchActive,
       setCoolerHeightMismatchActive,
       setCpuCoolerThermalErrorActive,
@@ -405,6 +433,8 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
       setCoolerMotherboardSocketMismatchActive,
       setRamMismatchActive,
       setFormFactorMismatchActive,
+      setPsuFormFactorMismatchActive,
+      setIntegratedGraphicsMissingActive,
       setGpuLengthMismatchActive,
       setCoolerHeightMismatchActive,
       setCpuCoolerThermalErrorActive,

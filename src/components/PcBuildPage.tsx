@@ -4,6 +4,8 @@ import { BuildHoverProvider } from './buildForm/BuildHoverContext'
 import { BuildPcieCompatibilityProvider } from './buildForm/BuildPcieCompatibilityContext'
 import { BuildRamCompatibilityProvider } from './buildForm/BuildRamCompatibilityContext'
 import { BuildFormFactorCompatibilityProvider } from './buildForm/BuildFormFactorCompatibilityContext'
+import { BuildPsuFormFactorCompatibilityProvider } from './buildForm/BuildPsuFormFactorCompatibilityContext'
+import { BuildIntegratedGraphicsCompatibilityProvider } from './buildForm/BuildIntegratedGraphicsCompatibilityContext'
 import { BuildStorageCompatibilityProvider } from './buildForm/BuildStorageCompatibilityContext'
 import { BuildGpuLengthCompatibilityProvider } from './buildForm/BuildGpuLengthCompatibilityContext'
 import { BuildCoolerHeightCompatibilityProvider } from './buildForm/BuildCoolerHeightCompatibilityContext'
@@ -31,6 +33,8 @@ export function PcBuildPage() {
       <BuildSocketCompatibilityProvider>
       <BuildCoolerSocketCompatibilityProvider>
       <BuildFormFactorCompatibilityProvider>
+      <BuildPsuFormFactorCompatibilityProvider>
+      <BuildIntegratedGraphicsCompatibilityProvider>
       <BuildStorageCompatibilityProvider>
       <BuildGpuLengthCompatibilityProvider>
       <BuildCoolerHeightCompatibilityProvider>
@@ -63,6 +67,8 @@ export function PcBuildPage() {
       </BuildCoolerHeightCompatibilityProvider>
       </BuildGpuLengthCompatibilityProvider>
       </BuildStorageCompatibilityProvider>
+      </BuildIntegratedGraphicsCompatibilityProvider>
+      </BuildPsuFormFactorCompatibilityProvider>
       </BuildFormFactorCompatibilityProvider>
       </BuildCoolerSocketCompatibilityProvider>
       </BuildSocketCompatibilityProvider>

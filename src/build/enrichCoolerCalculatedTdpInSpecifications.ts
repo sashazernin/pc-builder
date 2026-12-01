@@ -85,8 +85,9 @@ export function calculateAirCoolerTdpW(
 /** Длина радиатора (мм) = диаметр вентилятора × число вентиляторов */
 export function calculateLiquidCoolerTdpW(radiatorLengthMm: number): number {
   if (radiatorLengthMm <= 120) return 130
-  if (radiatorLengthMm >= 240) return Math.round(radiatorLengthMm * 1.0)
-  return Math.round(radiatorLengthMm * 0.9)
+  if (radiatorLengthMm <= 240) return Math.round(radiatorLengthMm * 0.95)
+  if (radiatorLengthMm < 360) return Math.round(radiatorLengthMm * 0.9)
+  return Math.round(radiatorLengthMm * 0.85)
 }
 
 function parseRadiatorLengthMm(specifications: OnlinerSpecifications): number | null {

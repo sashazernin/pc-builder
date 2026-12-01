@@ -37,6 +37,10 @@ type Messages = {
   coolerCpuSocketMismatch: string
   coolerMotherboardSocketMismatch: string
   caseMotherboardFormFactorMismatch: string
+  casePsuFormFactorMismatch: string
+  integratedGraphicsRequiredCpu: string
+  integratedGraphicsRequiredMotherboard: string
+  integratedGraphicsRequiredBoth: string
   ramMemoryMismatch: string
   ramSlotsInsufficientError: string
   ramCapacityExceededError: string
@@ -122,6 +126,14 @@ export const messages: Record<ResolvedLocale, Messages> = {
       'Сокет материнской платы ({motherboardSocket}) не поддерживается кулером (поддержка: {coolerSockets}).',
     caseMotherboardFormFactorMismatch:
       'Форм-фактор материнской платы ({motherboardFormFactor}) не поддерживается корпусом ({caseFormFactors}).',
+    casePsuFormFactorMismatch:
+      'Форм-фактор блока питания ({psuFormFactor}) не поддерживается корпусом (допустимо: {casePsuFormFactors}).',
+    integratedGraphicsRequiredCpu:
+      'У процессора нет встроенной графики — без видеокарты ПК не выведет изображение.',
+    integratedGraphicsRequiredMotherboard:
+      'Материнская плата не поддерживает встроенную графику — без видеокарты ПК не выведет изображение.',
+    integratedGraphicsRequiredBoth:
+      'У процессора и материнской платы нет поддержки встроенной графики — необходима видеокарта.',
     ramMemoryMismatch:
       'Оперативная память {ramMemory} не совместима с поддержкой матплаты {motherboardMemory}.',
     ramSlotsInsufficientError:
@@ -254,6 +266,14 @@ export const messages: Record<ResolvedLocale, Messages> = {
       'Motherboard socket ({motherboardSocket}) is not supported by the cooler (supported: {coolerSockets}).',
     caseMotherboardFormFactorMismatch:
       'Motherboard form factor ({motherboardFormFactor}) is not supported by the case ({caseFormFactors}).',
+    casePsuFormFactorMismatch:
+      'PSU form factor ({psuFormFactor}) is not supported by the case (allowed: {casePsuFormFactors}).',
+    integratedGraphicsRequiredCpu:
+      'The CPU has no integrated graphics — you need a graphics card for display output.',
+    integratedGraphicsRequiredMotherboard:
+      'The motherboard does not support integrated graphics — you need a graphics card for display output.',
+    integratedGraphicsRequiredBoth:
+      'The CPU and motherboard do not support integrated graphics — a graphics card is required.',
     ramMemoryMismatch:
       'RAM {ramMemory} is not compatible with motherboard support {motherboardMemory}.',
     ramSlotsInsufficientError:
