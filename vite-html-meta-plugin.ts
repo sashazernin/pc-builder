@@ -22,8 +22,8 @@ export function htmlMetaSiteUrlPlugin(): Plugin {
         const basePath = (process.env.VITE_BASE_PATH ?? '/').trim() || '/'
 
         const ogImage = siteUrl
-          ? joinSiteAsset(siteUrl, basePath, '/favicon.ico')
-          : 'favicon.ico'
+          ? joinSiteAsset(siteUrl, basePath, '/og-card.png')
+          : 'og-card.png'
         const ogUrl = siteUrl ? `${joinSiteAsset(siteUrl, basePath, '/')}`.replace(/\/$/, '') + '/' : ''
 
         let out = html.replaceAll('__OG_IMAGE__', ogImage)
