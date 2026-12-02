@@ -76,6 +76,31 @@ function findSpecValueWhereNameMatches(
   return null
 }
 
+function findSpecEntryWhereNameMatches(
+  specifications: OnlinerSpecifications,
+  predicate: (normalizedName: string) => boolean,
+): string | boolean | null {
+  for (const items of Object.values(specifications)) {
+    for (const [name, value] of Object.entries(items)) {
+      if (value == null) continue
+      if (typeof value === 'string' && !value.trim()) continue
+      if (!predicate(normalizeSpecName(name))) continue
+      return value
+    }
+  }
+  return null
+}
+
+/** Onliner: да/нет часто как boolean (i-tip / i-x), иначе текст «да». */
+export function specValueIsAffirmative(value: string | boolean | null): boolean {
+  if (value === true) return true
+  if (value === false || value == null) return false
+  if (typeof value !== 'string') return false
+  return !isNegativeLightingText(value)
+}
+
+const CASE_BUNDLED_FAN_PWM_NAME = 'управление оборотами комплектных вентиляторов (pwm)'
+
 /** Подсветка комплектных вентиляторов корпуса (система охлаждения) */
 export function extractCaseBundledFanLighting(
   specifications: OnlinerSpecifications,
@@ -105,16 +130,38 @@ export function extractCaseChassisLighting(
   return finalizeLightingKind(classifyLightingSpecText(text))
 }
 
-/** Есть ли встроенный контроллер подсветки */
+function matchesBundledFanPwmSpecName(normalizedName: string): boolean {
+  if (normalizedName === CASE_BUNDLED_FAN_PWM_NAME) return true
+  return (
+    (normalizedName.includes('pwm') && normalizedName.includes('комплект') && normalizedName.includes('вентилятор')) ||
+    (normalizedName.includes('управлен') &&
+      normalizedName.includes('оборот') &&
+      normalizedName.includes('комплект') &&
+      normalizedName.includes('вентилятор')) ||
+    (normalizedName.includes('pwm') && normalizedName.includes('included') && normalizedName.includes('fan')) ||
+    (normalizedName.includes('speed') &&
+      normalizedName.includes('control') &&
+      normalizedName.includes('included') &&
+      normalizedName.includes('fan'))
+  )
+}
+
+function caseHasBundledFanPwmControl(specifications: OnlinerSpecifications): boolean {
+  const entry = findSpecEntryWhereNameMatches(specifications, matchesBundledFanPwmSpecName)
+  if (entry == null) return false
+  return specValueIsAffirmative(entry)
+}
+
+/** Есть ли встроенный контроллер подсветки или PWM-хаб для комплектных вентиляторов */
 export function extractCaseHasLightingController(specifications: OnlinerSpecifications): boolean {
-  const text = findSpecValueWhereNameMatches(
+  const entry = findSpecEntryWhereNameMatches(
     specifications,
     (n) =>
       (n.includes('контроллер') && n.includes('подсвет')) ||
       (n.includes('lighting') && n.includes('controller')),
   )
-  if (!text) return false
-  return !isNegativeLightingText(text)
+  if (entry != null && specValueIsAffirmative(entry)) return true
+  return caseHasBundledFanPwmControl(specifications)
 }
 
 /** Подсветка вентилятора кулера */
