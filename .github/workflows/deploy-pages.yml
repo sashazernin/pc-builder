@@ -47,6 +47,7 @@ jobs:
           # URL Worker попадает в клиентский бандл — храним в variables окружения github-pages (или repo variables)
           VITE_ONLINER_PROXY_URL: ${{ vars.VITE_ONLINER_PROXY_URL }}
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io
 
       - name: SPA fallback for GitHub Pages
         run: cp dist/index.html dist/404.html

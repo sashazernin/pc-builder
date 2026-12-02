@@ -16,9 +16,17 @@ function App() {
       <div className="app">
         <header className="app-header">
           <h1 className="app-header__title">
-            <Link to="/" className="app-header__title-link">
-              {t('appTitle')}
-            </Link>
+            <span className="app-header__title-brand">
+              <img
+                className="app-header__icon"
+                src={`${import.meta.env.BASE_URL}favicon.ico`}
+                alt=""
+                width={36}
+                height={36}
+                decoding="async"
+              />
+              <span className="app-header__title-text">{t('appTitle')}</span>
+            </span>
           </h1>
           <div className="app-header__actions">
             {isDev ? (
