@@ -1,5 +1,6 @@
 import { PcBuildScene } from './PcBuildScene'
 import { BUILD_FORM_LEFT, BUILD_FORM_RIGHT } from './buildForm/buildFormConfig'
+import { BuildCompactCategoryForm } from './buildForm/BuildCompactCategoryForm'
 import { BuildHoverProvider } from './buildForm/BuildHoverContext'
 import { BuildPcieCompatibilityProvider } from './buildForm/BuildPcieCompatibilityContext'
 import { BuildRamCompatibilityProvider } from './buildForm/BuildRamCompatibilityContext'
@@ -24,6 +25,22 @@ import { BuildTotalPrice } from './BuildTotalPrice'
 import { BuildFormSidebar } from './buildForm/BuildFormSidebar'
 import './PcBuildPage.css'
 
+function PcBuildPageContent() {
+  return (
+    <main className="pc-build-page">
+      <BuildFormSidebar categories={BUILD_FORM_LEFT} side="left" />
+
+      <div className="pc-build-page__scene">
+        <PcBuildScene />
+        <BuildCompactCategoryForm />
+        <BuildTotalPrice />
+      </div>
+
+      <BuildFormSidebar categories={BUILD_FORM_RIGHT} side="right" />
+    </main>
+  )
+}
+
 export function PcBuildPage() {
   return (
     <BuildHoverProvider>
@@ -46,16 +63,7 @@ export function PcBuildPage() {
       <BuildPcieCompatibilityProvider>
       <BuildBuildPowerProvider>
       <BuildProductPriceProvider>
-      <main className="pc-build-page">
-        <BuildFormSidebar categories={BUILD_FORM_LEFT} />
-
-        <div className="pc-build-page__scene">
-          <PcBuildScene />
-          <BuildTotalPrice />
-        </div>
-
-        <BuildFormSidebar categories={BUILD_FORM_RIGHT} />
-      </main>
+      <PcBuildPageContent />
       </BuildProductPriceProvider>
       </BuildBuildPowerProvider>
       </BuildPcieCompatibilityProvider>

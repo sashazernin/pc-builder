@@ -78,6 +78,10 @@ type Messages = {
   languageRu: string
   languageEn: string
   sceneLabel: string
+  buildCompleteBadge: string
+  compactCategoryPickerLabel: string
+  compactCategoryPrev: string
+  compactCategoryNext: string
   buildTotalLabel: string
   buildTotalEmpty: string
   buildPowerConsumptionLabel: string
@@ -191,6 +195,10 @@ export const messages: Record<ResolvedLocale, Messages> = {
     languageRu: 'Русский',
     languageEn: 'English',
     sceneLabel: 'Сборка ПК',
+    buildCompleteBadge: 'Сборка завершена: все комплектующие подобраны',
+    compactCategoryPickerLabel: 'Комплектующие',
+    compactCategoryPrev: 'Прокрутить список категорий влево',
+    compactCategoryNext: 'Прокрутить список категорий вправо',
     buildTotalLabel: 'Итого за сборку',
     buildTotalEmpty: '—',
     buildPowerConsumptionLabel: 'Потребление сборки',
@@ -331,6 +339,10 @@ export const messages: Record<ResolvedLocale, Messages> = {
     languageRu: 'Русский',
     languageEn: 'English',
     sceneLabel: 'PC build',
+    buildCompleteBadge: 'Build complete: all components are matched',
+    compactCategoryPickerLabel: 'Components',
+    compactCategoryPrev: 'Scroll categories left',
+    compactCategoryNext: 'Scroll categories right',
     buildTotalLabel: 'Build total',
     buildTotalEmpty: '—',
     buildPowerConsumptionLabel: 'Build power',

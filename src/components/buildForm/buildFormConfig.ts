@@ -20,3 +20,8 @@ export const BUILD_FORM_RIGHT: BuildCategoryConfig[] = [
   { id: 'cooler' },
   { id: 'disk', allowMore: true },
 ]
+
+export const BUILD_FORM_CATEGORIES: BuildCategoryConfig[] = [
+  ...BUILD_FORM_LEFT,
+  ...BUILD_FORM_RIGHT,
+]

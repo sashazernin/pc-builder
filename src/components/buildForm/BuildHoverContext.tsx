@@ -8,12 +8,16 @@ import {
   type ReactNode,
 } from 'react'
 import type { CategoryId } from '../../i18n/messages'
+import { BUILD_FORM_CATEGORIES } from './buildFormConfig'
 
 type BuildHoverContextValue = {
   /** Подсветка детали на сцене */
   sceneHoverCategory: CategoryId | null
   /** Подсветка заголовка и полей в форме */
   formHighlightCategory: CategoryId | null
+  /** Выбранная категория в компактной форме (узкий экран) */
+  activeFormCategory: CategoryId
+  selectFormCategory: (id: CategoryId) => void
   /** Категории с хотя бы одним неверным товаром */
   categoryMismatchSet: ReadonlySet<CategoryId>
   /** Категории с хотя бы одним успешно подобранным товаром */
@@ -65,6 +69,9 @@ function categoriesFromRowMap(map: Map<string, CategoryId>): ReadonlySet<Categor
 export function BuildHoverProvider({ children }: { children: ReactNode }) {
   const [sceneHoverCategory, setSceneHoverCategory] = useState<CategoryId | null>(null)
   const [formHighlightCategory, setFormHighlightCategory] = useState<CategoryId | null>(null)
+  const [activeFormCategory, setActiveFormCategory] = useState<CategoryId>(
+    () => BUILD_FORM_CATEGORIES[0]?.id ?? 'cpu',
+  )
   const [categoryMismatchSet, setCategoryMismatchSet] = useState<ReadonlySet<CategoryId>>(
     () => new Set(),
   )
@@ -122,6 +129,18 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
     input.focus({ preventScroll: false })
     input.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [])
+
+  const selectFormCategory = useCallback(
+    (id: CategoryId) => {
+      setActiveFormCategory(id)
+      setFormHighlightCategory(id)
+      setSceneHoverCategory(id)
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => focusCategoryFirstInput(id))
+      })
+    },
+    [focusCategoryFirstInput],
+  )
 
   const reportRowCategoryMismatch = useCallback(
     (categoryId: CategoryId, rowId: string, mismatch: boolean) => {
@@ -386,6 +405,8 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
     () => ({
       sceneHoverCategory,
       formHighlightCategory,
+      activeFormCategory,
+      selectFormCategory,
       categoryMismatchSet,
       categoryFilledSet,
       setSceneHover,
@@ -420,6 +441,8 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
     [
       sceneHoverCategory,
       formHighlightCategory,
+      activeFormCategory,
+      selectFormCategory,
       categoryMismatchSet,
       categoryFilledSet,
       setSceneHover,

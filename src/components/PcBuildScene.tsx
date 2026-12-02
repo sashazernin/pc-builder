@@ -1,3 +1,5 @@
+import { useMemo } from 'react'
+import { HiCheck } from 'react-icons/hi2'
 import {
   PartCase,
   PartCooler,
@@ -11,9 +13,15 @@ import {
   PartSsd,
 } from '../parts/partComponents'
 import { useLocale } from '../i18n/LocaleProvider'
+import { BUILD_FORM_CATEGORIES } from './buildForm/buildFormConfig'
+import { useBuildHover } from './buildForm/BuildHoverContext'
 import { PcPart } from './PcPart'
 import { SquareScaleContainer } from './SquareScaleContainer'
 import './PcBuildScene.css'
+
+const BUILD_COMPLETE_CATEGORY_IDS = BUILD_FORM_CATEGORIES.map((c) => c.id).filter(
+  (id) => id !== 'optical',
+)
 
 /** Координатная сетка частей (Figma) */
 const SCENE_LAYOUT_ASPECT = 1120 / 820
@@ -23,6 +31,12 @@ const SCENE_FRAME_ASPECT = 1200 / 1240
 
 export function PcBuildScene() {
   const { t } = useLocale()
+  const { categoryHasSuccessfulFill } = useBuildHover()
+
+  const isBuildComplete = useMemo(
+    () => BUILD_COMPLETE_CATEGORY_IDS.every((id) => categoryHasSuccessfulFill(id)),
+    [categoryHasSuccessfulFill],
+  )
 
   return (
     <SquareScaleContainer
@@ -74,6 +88,16 @@ export function PcBuildScene() {
       <PcPart label={t('parts.optical')} className="pc-part--optical" categoryId="optical">
         <PartOptical />
       </PcPart>
+
+      {isBuildComplete ? (
+        <div
+          className="pc-build-scene__complete-badge"
+          role="status"
+          aria-label={t('buildCompleteBadge')}
+        >
+          <HiCheck className="pc-build-scene__complete-check" aria-hidden />
+        </div>
+      ) : null}
     </SquareScaleContainer>
   )
 }

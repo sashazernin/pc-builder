@@ -9,6 +9,31 @@
   overflow: visible;
 }
 
+.pc-build-scene__complete-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(36px, 6.5%, 64px);
+  aspect-ratio: 1;
+  color: #fff;
+  pointer-events: none;
+  background: #66bb6a;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 14px rgba(102, 187, 106, 0.45);
+  transform: translate(-50%, -50%);
+}
+
+.pc-build-scene__complete-check {
+  width: 58%;
+  height: 58%;
+}
+
 .pc-build-scene .square-scale-container__fit {
   align-items: flex-start;
   justify-content: center;

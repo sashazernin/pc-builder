@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { isOnlinerCatalogUrl } from '../../api/loadOnlinerProduct'
 import {
   extractCaseCompatibleMotherboardFormFactors,
@@ -25,6 +25,7 @@ import {
 import { useLocale } from '../../i18n/LocaleProvider'
 import { formatMessage } from '../../i18n/messages'
 import { useOnlinerProduct } from '../../hooks/useOnlinerProduct'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { OnlinerProductModal } from '../OnlinerProductModal'
 import { hasOnlinerProductContent, OnlinerProductPreview } from '../OnlinerProductPreview'
 import type { CategoryId } from '../../i18n/messages'
@@ -35,6 +36,7 @@ import {
 } from './BuildBuildPowerContext'
 import { buildPriceRowKey, useBuildProductPrice } from './BuildProductPriceContext'
 import { useBuildHover } from './BuildHoverContext'
+import { COMPACT_LAYOUT_MQ, isBuildFieldVisibleForLayout } from './layoutVisibility'
 import {
   extractGpuPcieSpec,
   extractMotherboardPcieInfo,
@@ -214,6 +216,8 @@ export function BuildLinkField({
   onCaseFanQuantityChange,
 }: BuildLinkFieldProps) {
   const { t } = useLocale()
+  const compactLayout = useMediaQuery(COMPACT_LAYOUT_MQ)
+  const linkInputRef = useRef<HTMLInputElement | null>(null)
   const {
     setSceneHover,
     registerFirstCategoryInput,
@@ -244,6 +248,22 @@ export function BuildLinkField({
     const timer = window.setTimeout(() => setDebouncedUrl(trimmedUrl), 450)
     return () => window.clearTimeout(timer)
   }, [trimmedUrl])
+
+  useEffect(() => {
+    if (!isFirstInCategory || !affectsScene) return
+    const el = linkInputRef.current
+    if (el && isBuildFieldVisibleForLayout(el)) {
+      registerFirstCategoryInput(categoryId, el)
+      return () => registerFirstCategoryInput(categoryId, null)
+    }
+    return undefined
+  }, [
+    compactLayout,
+    categoryId,
+    isFirstInCategory,
+    affectsScene,
+    registerFirstCategoryInput,
+  ])
 
   const categoryMismatch = useMemo(() => {
     if (loading || error || !product) return false
@@ -1442,7 +1462,7 @@ export function BuildLinkField({
   const linkInput = (
     <input
       ref={(element) => {
-        if (isFirstInCategory && affectsScene) registerFirstCategoryInput(categoryId, element)
+        linkInputRef.current = element
       }}
       type="url"
       className={[
