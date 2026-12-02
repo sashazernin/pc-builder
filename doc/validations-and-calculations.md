@@ -343,8 +343,9 @@ N_{\text{SATA}} > N_{\text{портов SATA,mb}}
 | **GPU** | TDP из базы `gpu.json` по чипу (если найден) |
 | **Диск** | SSD M.2: 10; SSD 2.5": 5; HDD 3.5": 10; HDD 2.5": 5 |
 | **Оптический** | SATA: по характеристикам; USB — 0 в расчёте SATA |
-| **Вентилятор корпуса** | \(5 \times \text{quantity}\) |
-| **Корпус, БП** | не учитываются |
+| **Вентилятор корпуса** (доп. ссылка в форме) | \(5 \times \text{quantity}\) |
+| **Корпус** | \(5 \times N_{\text{штатных}}\) — `installedCount` из характеристик / раскладки |
+| **БП** | не учитывается |
 
 Константы в коде: `BUILD_POWER_RAM_W_PER_MODULE = 5`, `BUILD_POWER_CASE_FAN_W = 5`, `BUILD_POWER_PSU_HEADROOM_FACTOR = 1.3`.
 

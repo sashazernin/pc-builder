@@ -18,6 +18,8 @@ export type BuildPowerEnrichHints = {
 
 export type CalculateRowBuildPowerOptions = {
   caseFanQuantity?: number
+  /** Штатные вентиляторы корпуса (из характеристик, не строки caseFan). */
+  installedCaseFanCount?: number
   gpuTdpW?: number | null
   opticalUsesSata?: boolean | null
 }
@@ -53,7 +55,11 @@ export function calculateRowBuildPowerWatts(
       const qty = Math.max(1, options.caseFanQuantity ?? 1)
       return BUILD_POWER_CASE_FAN_W * qty
     }
-    case 'case':
+    case 'case': {
+      const installed = options.installedCaseFanCount ?? 0
+      if (installed <= 0) return null
+      return BUILD_POWER_CASE_FAN_W * installed
+    }
     case 'psu':
       return null
     default:

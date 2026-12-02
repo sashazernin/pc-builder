@@ -1339,6 +1339,7 @@ export function BuildLinkField({
       categoryId === 'optical' ||
       categoryId === 'ram' ||
       categoryId === 'gpu' ||
+      categoryId === 'case' ||
       categoryId === 'caseFan'
     if (!contributesPower) return
 
@@ -1352,9 +1353,14 @@ export function BuildLinkField({
     const enrichHints = { url: product.url, title: product.title }
     const opticalUsesSata =
       categoryId === 'optical' ? extractOpticalUsesSata(product.specifications) : null
+    const installedCaseFanCount =
+      categoryId === 'case'
+        ? (extractCaseFanSlotCounts(product.specifications)?.installedCount ?? 0)
+        : undefined
 
     const watts = calculateRowBuildPowerWatts(categoryId, product.specifications, enrichHints, {
       caseFanQuantity,
+      installedCaseFanCount,
       gpuTdpW,
       opticalUsesSata,
     })
