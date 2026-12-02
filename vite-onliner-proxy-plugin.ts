@@ -1,5 +1,18 @@
 import type { Plugin } from 'vite'
 
+const ONLINER_CATALOG_HOST = 'catalog.onliner.by'
+
+function isAllowedOnlinerProxyTarget(urlString: string): boolean {
+  if (!urlString) return false
+  try {
+    const u = new URL(urlString.trim())
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return false
+    return u.hostname.toLowerCase() === ONLINER_CATALOG_HOST
+  } catch {
+    return false
+  }
+}
+
 const ONLINER_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
   'Accept-Language': 'ru-RU,ru;q=0.9',
@@ -40,6 +53,12 @@ export function onlinerProxyDevPlugin(): Plugin {
         if (!target) {
           res.writeHead(400, { ...CORS_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' })
           res.end('Укажите параметр ?url=')
+          return
+        }
+
+        if (!isAllowedOnlinerProxyTarget(target)) {
+          res.writeHead(403, { ...CORS_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' })
+          res.end('Разрешены только ссылки на catalog.onliner.by')
           return
         }
 

@@ -57,7 +57,7 @@ Workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.y
 Код прокси: [`workers/onliner-proxy.js`](workers/onliner-proxy.js).
 
 1. В [Cloudflare Workers](https://workers.cloudflare.com/) создайте worker и вставьте код из файла (или `npx wrangler deploy` с [`wrangler.toml`](wrangler.toml)).
-2. Worker принимает `GET ?url=<encodeURIComponent(страница Onlíner)>` и отдаёт HTML с CORS `*`.
+2. Worker принимает только `GET ?url=<encodeURIComponent(страница Onlíner)>` с хостом **`catalog.onliner.by`**; иные URL → **403**. HTML отдаётся с CORS `*`.
 3. Полученный URL worker пропишите в `.env.dev` / `.env.prod`.
 
 Проверка в браузере:
