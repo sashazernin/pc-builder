@@ -25,9 +25,12 @@
   --bg: #ececee;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
-  --accent: #5124b8;
-  --accent-bg: rgba(81, 36, 184, 0.12);
-  --accent-border: rgba(81, 36, 184, 0.45);
+  --accent: #7c5cd9;
+  --accent-bg: rgba(124, 92, 217, 0.12);
+  --accent-border: rgba(124, 92, 217, 0.45);
+  --icon-btn-bg: var(--accent);
+  --preview-overlay-from: rgba(0, 0, 0, 0.82);
+  --preview-overlay-to: rgba(0, 0, 0, 0.55);
   --accent-tint: color-mix(in srgb, var(--accent) 16%, var(--bg));
   --accent-tint-hover: color-mix(in srgb, var(--accent) 26%, var(--bg));
   --focus-ring: color-mix(in srgb, var(--accent) 40%, transparent);
