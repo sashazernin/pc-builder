@@ -67,10 +67,15 @@
   gap: 8px;
   min-width: 0;
   padding: 2px 8px 6px;
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: hidden;
-  overscroll-behavior-x: none;
-  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.build-compact-form__track::-webkit-scrollbar {
+  display: none;
 }
 
 .build-compact-form__chip {

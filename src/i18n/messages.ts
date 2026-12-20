@@ -74,9 +74,13 @@ type Messages = {
   themeLightTitle: string
   themeDarkTitle: string
   languageLabel: string
+  languageLabelShort: string
   languageSystem: string
   languageRu: string
   languageEn: string
+  languageSystemShort: string
+  languageRuShort: string
+  languageEnShort: string
   sceneLabel: string
   buildCompleteBadge: string
   compactCategoryPickerLabel: string
@@ -89,6 +93,15 @@ type Messages = {
   buildPowerWattsValue: string
   buildPowerEmpty: string
   buildReset: string
+  buildShare: string
+  buildShareCopied: string
+  buildResetConfirmTitle: string
+  buildResetConfirmText: string
+  buildResetConfirmYes: string
+  buildResetConfirmCancel: string
+  buildAboutText: string
+  buildAboutTextPre: string
+  buildAboutTextPost: string
   psuWattageInsufficientError: string
   psuWattageBelowRecommendedWarning: string
   caseFanSlotsSectionTitle: string
@@ -177,7 +190,7 @@ export const messages: Record<ResolvedLocale, Messages> = {
     opticalUsbCAdapterWarningBoth:
       'Оптический привод с USB-C: на корпусе и материнской плате нет разъёма USB-C — понадобится переходник USB-C — USB.',
     invalidProductLink:
-      'Неверная ссылка, укажите ссылку на товар с catalog.onliner.by',
+      'Неверная ссылка: она должна начинаться с http:// или https://',
     productNotFound: 'Товар не найден',
     productSpecYes: 'да',
     productSpecNo: 'нет',
@@ -191,9 +204,13 @@ export const messages: Record<ResolvedLocale, Messages> = {
     themeLightTitle: 'Светлая тема',
     themeDarkTitle: 'Тёмная тема',
     languageLabel: 'Язык',
+    languageLabelShort: 'Язык',
     languageSystem: 'Системный',
     languageRu: 'Русский',
     languageEn: 'English',
+    languageSystemShort: 'Сис',
+    languageRuShort: 'Рус',
+    languageEnShort: 'Eng',
     sceneLabel: 'Сборка ПК',
     buildCompleteBadge: 'Сборка завершена: все комплектующие подобраны',
     compactCategoryPickerLabel: 'Комплектующие',
@@ -206,6 +223,18 @@ export const messages: Record<ResolvedLocale, Messages> = {
     buildPowerWattsValue: '{watts} Вт',
     buildPowerEmpty: '—',
     buildReset: 'Сбросить',
+    buildShare: 'Поделиться',
+    buildShareCopied: 'Ссылка скопирована',
+    buildResetConfirmTitle: 'Сбросить сборку?',
+    buildResetConfirmText: 'Все ссылки на комплектующие будут удалены.',
+    buildResetConfirmYes: 'Сбросить',
+    buildResetConfirmCancel: 'Отмена',
+    buildAboutText:
+      'Приложение предназначено для отображения актуальной цены и проверки совместимости комплектующих. Работает в первую очередь со ссылками на https://catalog.onliner.by, но также поддерживает вставку иных ссылок — без проверки совместимости и без учёта цены.',
+    buildAboutTextPre:
+      'Приложение предназначено для отображения актуальной цены и проверки совместимости комплектующих. Работает в первую очередь со ссылками на',
+    buildAboutTextPost:
+      'но также поддерживает вставку иных ссылок — без проверки совместимости и без учёта цены.',
     psuWattageInsufficientError:
       'Мощность блока питания ({psuW} Вт) ниже расчётного потребления сборки ({buildW} Вт).',
     psuWattageBelowRecommendedWarning:
@@ -321,7 +350,7 @@ export const messages: Record<ResolvedLocale, Messages> = {
     opticalUsbCAdapterWarningBoth:
       'USB-C optical drive: neither the case nor the motherboard has USB-C — you will need a USB-C to USB adapter.',
     invalidProductLink:
-      'Invalid link — use a product URL from catalog.onliner.by',
+      'Invalid link — it must start with http:// or https://',
     productNotFound: 'Product not found',
     productSpecYes: 'yes',
     productSpecNo: 'no',
@@ -334,10 +363,14 @@ export const messages: Record<ResolvedLocale, Messages> = {
     themeToDark: 'Switch to dark theme',
     themeLightTitle: 'Light theme',
     themeDarkTitle: 'Dark theme',
-    languageLabel: 'Interface language',
+    languageLabel: 'Lang',
+    languageLabelShort: 'Lang',
     languageSystem: 'System',
     languageRu: 'Русский',
     languageEn: 'English',
+    languageSystemShort: 'Sys',
+    languageRuShort: 'Рус',
+    languageEnShort: 'Eng',
     sceneLabel: 'PC build',
     buildCompleteBadge: 'Build complete: all components are matched',
     compactCategoryPickerLabel: 'Components',
@@ -350,6 +383,18 @@ export const messages: Record<ResolvedLocale, Messages> = {
     buildPowerWattsValue: '{watts} W',
     buildPowerEmpty: '—',
     buildReset: 'Reset',
+    buildShare: 'Share',
+    buildShareCopied: 'Link copied',
+    buildResetConfirmTitle: 'Reset the build?',
+    buildResetConfirmText: 'All component links will be removed.',
+    buildResetConfirmYes: 'Reset',
+    buildResetConfirmCancel: 'Cancel',
+    buildAboutText:
+      'This app shows up-to-date prices and checks component compatibility. It works best with https://catalog.onliner.by links, but also accepts links from other sources — without compatibility checks and without price calculation.',
+    buildAboutTextPre:
+      'This app shows up-to-date prices and checks component compatibility. It works best with',
+    buildAboutTextPost:
+      'links, but also accepts links from other sources — without compatibility checks and without price calculation.',
     psuWattageInsufficientError:
       'PSU wattage ({psuW} W) is below the estimated build power draw ({buildW} W).',
     psuWattageBelowRecommendedWarning:

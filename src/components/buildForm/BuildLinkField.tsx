@@ -220,7 +220,7 @@ export function BuildLinkField({
   const linkInputRef = useRef<HTMLInputElement | null>(null)
   const {
     setSceneHover,
-    registerFirstCategoryInput,
+    registerCategoryInput,
     reportRowCategoryMismatch,
     reportRowCategoryFilled,
     reportRowOpticalIdeUnsupported,
@@ -248,22 +248,6 @@ export function BuildLinkField({
     const timer = window.setTimeout(() => setDebouncedUrl(trimmedUrl), 450)
     return () => window.clearTimeout(timer)
   }, [trimmedUrl])
-
-  useEffect(() => {
-    if (!isFirstInCategory || !affectsScene) return
-    const el = linkInputRef.current
-    if (el && isBuildFieldVisibleForLayout(el)) {
-      registerFirstCategoryInput(categoryId, el)
-      return () => registerFirstCategoryInput(categoryId, null)
-    }
-    return undefined
-  }, [
-    compactLayout,
-    categoryId,
-    isFirstInCategory,
-    affectsScene,
-    registerFirstCategoryInput,
-  ])
 
   const categoryMismatch = useMemo(() => {
     if (loading || error || !product) return false
@@ -1434,7 +1418,24 @@ export function BuildLinkField({
     return () => reportCaseFanLighting(rowId, null)
   }, [categoryId, rowId, productLoaded, product, categoryMismatch, reportCaseFanLighting])
 
-  const showLinkRow = !linkResolved
+  const showLinkRow = !trimmedUrl || !linkResolved
+
+  useEffect(() => {
+    if (!affectsScene) return
+    const el = linkInputRef.current
+    if (el && isBuildFieldVisibleForLayout(el)) {
+      registerCategoryInput(categoryId, el)
+      return () => registerCategoryInput(categoryId, null)
+    }
+    return undefined
+  }, [
+    compactLayout,
+    categoryId,
+    affectsScene,
+    showLinkRow,
+    registerCategoryInput,
+  ])
+
   const linkOnlyUrl = isExternalLink && trimmedUrl ? trimmedUrl : null
 
   const caseFanQuantityControl =
@@ -1503,24 +1504,27 @@ export function BuildLinkField({
             <span className="visually-hidden">{placeholder}</span>
             {linkInput}
           </label>
-          {value.length > 0 ? (
+          {value.length > 0 && !(showRemove && onRemove) ? (
             <button
               type="button"
-              className="build-field-row__clear"
+              className="build-field-row__remove onliner-product-preview__icon-btn onliner-product-preview__icon-btn--clear"
               onClick={onClear}
               aria-label={t('clearField')}
             >
-              ×
+              <span className="onliner-product-preview__icon-btn-glyphs" aria-hidden>
+                ×
+              </span>
             </button>
-          ) : null}
-          {showRemove && onRemove ? (
+          ) : showRemove && onRemove ? (
             <button
               type="button"
-              className="build-field-row__remove"
+              className="build-field-row__remove onliner-product-preview__icon-btn onliner-product-preview__icon-btn--clear"
               onClick={onRemove}
               aria-label={t('removeLink')}
             >
-              ×
+              <span className="onliner-product-preview__icon-btn-glyphs" aria-hidden>
+                ×
+              </span>
             </button>
           ) : null}
         </div>
@@ -1530,7 +1534,8 @@ export function BuildLinkField({
           {linkInput}
         </label>
       )}
-      <OnlinerProductPreview
+      {trimmedUrl ? (
+        <OnlinerProductPreview
         variant="compact"
         product={product}
         loading={isOnlinerUrl ? loading : false}
@@ -1542,21 +1547,17 @@ export function BuildLinkField({
         compatibilityNoticeMessage={compatibilityNoticeMessage}
         compatibilityInfoMessage={limitedLightingInfoMessage}
         onShowDetails={() => setDetailsOpen(true)}
-        onClear={linkResolved ? onClear : undefined}
-        trailingOutside={
-          linkResolved && showRemove && onRemove ? (
-            <button
-              type="button"
-              className="build-field-row__remove"
-              onClick={onRemove}
-              aria-label={t('removeLink')}
-            >
-              ×
-            </button>
-          ) : undefined
+        onClear={
+          linkResolved
+            ? () => {
+                if (showRemove && onRemove) onRemove()
+                else onClear()
+              }
+            : undefined
         }
         cardFooter={caseFanQuantityControl}
       />
+      ) : null}
       {detailsOpen && product ? (
         <OnlinerProductModal product={product} onClose={() => setDetailsOpen(false)} />
       ) : null}

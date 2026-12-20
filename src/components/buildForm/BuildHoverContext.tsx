@@ -24,7 +24,7 @@ type BuildHoverContextValue = {
   categoryFilledSet: ReadonlySet<CategoryId>
   setSceneHover: (id: CategoryId | null) => void
   setFormHighlight: (id: CategoryId | null) => void
-  registerFirstCategoryInput: (id: CategoryId, element: HTMLInputElement | null) => void
+  registerCategoryInput: (id: CategoryId, element: HTMLInputElement | null) => void
   focusCategoryFirstInput: (id: CategoryId) => void
   reportRowCategoryMismatch: (categoryId: CategoryId, rowId: string, mismatch: boolean) => void
   reportRowCategoryFilled: (categoryId: CategoryId, rowId: string, filled: boolean) => void
@@ -97,7 +97,7 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
   const [opticalIdeUnsupportedActive, setOpticalIdeUnsupportedActive] = useState(false)
   const [lightingCompatibilityWarningCategories, setLightingCompatibilityWarningCategoriesState] =
     useState<ReadonlySet<'case' | 'cooler' | 'motherboard'>>(() => new Set())
-  const firstInputByCategory = useRef(new Map<CategoryId, HTMLInputElement>())
+  const inputsByCategory = useRef(new Map<CategoryId, Set<HTMLInputElement>>())
   const mismatchRows = useRef(new Map<string, CategoryId>())
   const filledRows = useRef(new Map<string, CategoryId>())
   const compatibilityErrorRows = useRef(new Map<string, CategoryId>())
@@ -112,22 +112,36 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
     setFormHighlightCategory(id)
   }, [])
 
-  const registerFirstCategoryInput = useCallback(
+  const registerCategoryInput = useCallback(
     (id: CategoryId, element: HTMLInputElement | null) => {
+      const inputs = inputsByCategory.current.get(id)
       if (element) {
-        firstInputByCategory.current.set(id, element)
-      } else {
-        firstInputByCategory.current.delete(id)
+        if (inputs) inputs.add(element)
+        else inputsByCategory.current.set(id, new Set([element]))
+      } else if (inputs) {
+        inputs.delete(element as unknown as HTMLInputElement)
+        if (inputs.size === 0) inputsByCategory.current.delete(id)
       }
     },
     [],
   )
 
   const focusCategoryFirstInput = useCallback((id: CategoryId) => {
-    const input = firstInputByCategory.current.get(id)
-    if (!input) return
-    input.focus({ preventScroll: false })
-    input.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    const inputs = inputsByCategory.current.get(id)
+    let target: HTMLInputElement | undefined
+    if (inputs) {
+      for (const input of inputs) {
+        if (input.offsetParent === null) continue
+        target ??= input
+        if (!input.value.trim()) {
+          target = input
+          break
+        }
+      }
+    }
+    if (!target) return
+    target.focus({ preventScroll: false })
+    target.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [])
 
   const selectFormCategory = useCallback(
@@ -411,7 +425,7 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
       categoryFilledSet,
       setSceneHover,
       setFormHighlight,
-      registerFirstCategoryInput,
+      registerCategoryInput,
       focusCategoryFirstInput,
       reportRowCategoryMismatch,
       reportRowCategoryFilled,
@@ -447,7 +461,7 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
       categoryFilledSet,
       setSceneHover,
       setFormHighlight,
-      registerFirstCategoryInput,
+      registerCategoryInput,
       focusCategoryFirstInput,
       reportRowCategoryMismatch,
       reportRowCategoryFilled,

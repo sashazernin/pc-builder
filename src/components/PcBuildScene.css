@@ -1,10 +1,10 @@
 .pc-build-scene {
-  --square-scale-max: min(1200px, 100%, calc(80vh * 1200 / 1240));
+  --square-scale-max: min(1200px, 100%, calc(80vh * 1200 / 1100));
   --scene-content-scale: 1.23;
   --scene-shift-y: -5.5%;
   position: relative;
   z-index: -1;
-  margin: 0 auto;
+  margin: 0 auto 20px;
   padding: 0 6px 8px;
   overflow: visible;
 }

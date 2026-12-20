@@ -27,7 +27,7 @@ const BUILD_COMPLETE_CATEGORY_IDS = BUILD_FORM_CATEGORIES.map((c) => c.id).filte
 const SCENE_LAYOUT_ASPECT = 1120 / 820
 /** Ниже сетки: меньше пустого поля сверху, низ под выступающие детали */
 /** Шире для GPU слева, выше — запас под нижний выступ GPU/HDD */
-const SCENE_FRAME_ASPECT = 1200 / 1240
+const SCENE_FRAME_ASPECT = 1200 / 1100
 
 export function PcBuildScene() {
   const { t } = useLocale()

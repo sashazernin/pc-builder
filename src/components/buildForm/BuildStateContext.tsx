@@ -145,6 +145,15 @@ export function BuildStateProvider({ children }: { children: ReactNode }) {
     applyStateFromUrl(buildQueryValue)
   }, [buildQueryValue, applyStateFromUrl])
 
+  /** Старый формат параметра сразу переписывается в новый (без запросов к Onliner) */
+  const migrationDoneRef = useRef(false)
+  useEffect(() => {
+    if (migrationDoneRef.current) return
+    migrationDoneRef.current = true
+    syncUrl(rowsRef.current, caseFanRowsRef.current, lightingControllerUrlRef.current)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   const lightingControllerUrlRef = useRef(lightingControllerUrl)
   lightingControllerUrlRef.current = lightingControllerUrl
 

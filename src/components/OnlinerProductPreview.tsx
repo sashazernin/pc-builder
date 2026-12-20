@@ -90,6 +90,11 @@ export function OnlinerProductPreview({
       ]
         .filter(Boolean)
         .join(' ')}
+      style={
+        product?.imageUrl
+          ? ({ '--preview-image': `url("${product.imageUrl}")` } as React.CSSProperties)
+          : undefined
+      }
     >
       {loading ? <p className="onliner-product-preview__status">{t('productLoading')}</p> : null}
 
@@ -122,7 +127,7 @@ export function OnlinerProductPreview({
             <div className="onliner-product-preview__actions">
               <button
                 type="button"
-                className="onliner-product-preview__icon-btn onliner-product-preview__icon-btn--clear"
+                className="onliner-product-preview__icon-btn onliner-product-preview__icon-btn--clear onliner-product-preview__icon-btn--sm"
                 onClick={onClear}
                 aria-label={t('clearField')}
               >

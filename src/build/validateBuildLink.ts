@@ -21,6 +21,7 @@ export function parseBuildLinkUrl(value: string): URL | null {
 export function validateBuildLinkUrl(value: string): BuildLinkValidation {
   const trimmed = value.trim()
   if (!trimmed) return 'empty'
+  if (!/^https?:\/\//i.test(trimmed)) return 'invalidUrl'
   const parsed = parseBuildLinkUrl(trimmed)
   if (!parsed) return 'invalidUrl'
   if (isOnlinerCatalogUrl(trimmed) || isOnlinerCatalogUrl(parsed.href)) return 'valid'
