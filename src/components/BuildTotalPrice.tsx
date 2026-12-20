@@ -62,12 +62,18 @@ export function BuildTotalPrice() {
         type="button"
         className="build-total-price-panel__action build-total-price-panel__action--share"
         onClick={async () => {
+          const url = window.location.href
+          const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
           try {
-            await navigator.clipboard.writeText(window.location.href)
+            if (isTouchDevice && navigator.share) {
+              await navigator.share({ url, title: document.title })
+              return
+            }
+            await navigator.clipboard.writeText(url)
             setShareCopied(true)
             window.setTimeout(() => setShareCopied(false), 2000)
           } catch {
-            /* буфер обмена недоступен */
+            /* пользователь отменил или буфер недоступен */
           }
         }}
       >

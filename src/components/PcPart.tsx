@@ -16,7 +16,7 @@ export function PcPart({ label, children, className, style, categoryId }: PcPart
     sceneHoverCategory,
     setSceneHover,
     setFormHighlight,
-    selectFormCategory,
+    selectAndFocusFormCategory,
     categoryHasMismatch,
     categoryHasWarning,
     categoryHasSuccessfulFill,
@@ -54,7 +54,7 @@ export function PcPart({ label, children, className, style, categoryId }: PcPart
       }}
       onClick={() => {
         if (categoryId) {
-          selectFormCategory(categoryId)
+          selectAndFocusFormCategory(categoryId)
         }
       }}
     >

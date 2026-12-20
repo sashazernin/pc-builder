@@ -18,6 +18,7 @@ type BuildHoverContextValue = {
   /** Выбранная категория в компактной форме (узкий экран) */
   activeFormCategory: CategoryId
   selectFormCategory: (id: CategoryId) => void
+  selectAndFocusFormCategory: (id: CategoryId) => void
   /** Категории с хотя бы одним неверным товаром */
   categoryMismatchSet: ReadonlySet<CategoryId>
   /** Категории с хотя бы одним успешно подобранным товаром */
@@ -132,7 +133,6 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
     if (inputs) {
       for (const input of inputs) {
         if (input.offsetParent === null) continue
-        target ??= input
         if (!input.value.trim()) {
           target = input
           break
@@ -144,16 +144,20 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
     target.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [])
 
-  const selectFormCategory = useCallback(
+  const selectFormCategory = useCallback((id: CategoryId) => {
+    setActiveFormCategory(id)
+    setFormHighlightCategory(id)
+    setSceneHoverCategory(id)
+  }, [])
+
+  const selectAndFocusFormCategory = useCallback(
     (id: CategoryId) => {
-      setActiveFormCategory(id)
-      setFormHighlightCategory(id)
-      setSceneHoverCategory(id)
+      selectFormCategory(id)
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => focusCategoryFirstInput(id))
       })
     },
-    [focusCategoryFirstInput],
+    [selectFormCategory, focusCategoryFirstInput],
   )
 
   const reportRowCategoryMismatch = useCallback(
@@ -421,6 +425,7 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
       formHighlightCategory,
       activeFormCategory,
       selectFormCategory,
+      selectAndFocusFormCategory,
       categoryMismatchSet,
       categoryFilledSet,
       setSceneHover,
@@ -457,6 +462,7 @@ export function BuildHoverProvider({ children }: { children: ReactNode }) {
       formHighlightCategory,
       activeFormCategory,
       selectFormCategory,
+      selectAndFocusFormCategory,
       categoryMismatchSet,
       categoryFilledSet,
       setSceneHover,
